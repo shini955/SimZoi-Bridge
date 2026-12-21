@@ -1,82 +1,62 @@
-## Description
+# SimZoi Bridge
 
-**SimZoi Bridge** is a Windows tool that converts The Sims 4 animations into inZOI-compatible animations for the Velvet Animator Kit.
+SimZoi Bridge is a Windows application that retargets The Sims 4 skeletal animations to Velvet rigs and exports FBX files through Blender. Processing runs locally without AI services.
 
-It automates skeletal retargeting and FBX export through Blender, allowing you to convert animations locally without AI services or manual bone mapping.
+## Features
 
-## Installation instructions
-
-1. Download and extract the archive.
-2. Keep all included files and folders together.
-3. Install Blender 5.3.
-4. Install `sims4_blender_addon` in Blender for `.package` and `.animation` support.
-5. Obtain the Velvet Animator Kit separately.
-6. Launch `SimZoi Bridge.exe`.
-7. Click **Setup** and select your Blender executable and Velvet Animator Kit folder.
-
-The Sims 4 reference skeleton is included and selected automatically.
-
-## How to use
-
-### Convert a single animation
-
-1. Click **Browse** beside the source field.
-2. Select a `.package`, `.animation`, or `.blend` file.
-3. For `.package` files, select the desired CLIP from the resource table.
-4. Choose the **Female** or **Male** Velvet target rig.
-5. Set the output FBX path.
-6. Optionally enable **Save a .blend for inspection**.
-7. Click **Convert** and wait for retargeting and verification to finish.
-
-### Batch conversion
-
-1. Open a `.package` containing multiple CLIPs.
-2. Choose the target rig.
-3. Set the output path.
-4. Click **Convert all CLIPs**.
-
-Each CLIP will be exported as a separate FBX file.
-
-### Inspect the animation
-
-Open the generated `.blend` file in Blender and play the animation to review the movement.
-
-### Create your inZOI mod
-
-Import the exported FBX files into **Velvet Pack Maker** separately to build your mod.
-
-## Main features
-
-- Automatic Sims 4 to Velvet skeletal retargeting.
-- Female and male Velvet target rigs.
-- Included Sims 4 humanoid reference skeleton.
-- `.package`, `.animation`, and `.blend` support.
-- S4PE-style resource browser.
-- Batch conversion.
-- FBX export.
-- Optional `.blend` output.
-- Automatic retargeting verification.
-- Fully local processing without AI services.
+- Read `.package`, `.animation` and compatible `.blend` inputs.
+- Browse and sort CLIP resources by name, type, group and instance.
+- Retarget to female or male Velvet rigs.
+- Convert individual clips or all CLIPs in a package.
+- Export FBX and optionally save a Blender file for inspection.
+- Verify the evaluated rig against the calculated targets.
 
 ## Requirements
 
-- Windows
-- Blender 5.3
-- Velvet Animator Kit
-- `sims4_blender_addon` for raw CLIP imports
+- Windows and Blender 5.3.
+- Velvet Animator Kit, obtained separately.
+- `sims4_blender_addon` in Blender for raw CLIP imports.
+- A compatible Sims 4 rig .blend for raw inputs. The packaged application includes a reference rig when redistribution is permitted. Third-party assets are excluded from this source repository.
 
-## Shout outs
+## Build
 
-- **VelvetZoi** — Velvet Animator Kit and target rigs.
-- **Blender Foundation** — Blender.
-- **Electronic Arts / Maxis** — The Sims 4 and related assets.
-- **Sims 4 modding community** — Animation tools and resources.
-- **Anthropic Claude** and **OpenAI ChatGPT** — Development assistance.
+The Windows interface uses the .NET Framework C# compiler included with many Windows installations.
 
-## Known limitations
+From PowerShell, run:
 
-Retargeting is still being refined. Some animations may require manual adjustments for precise contact, positioning, and interactions.
+```powershell
+.\build.ps1
+```
 
-The included Sims 4 reference skeleton is shared between target types. Male source animations may require additional validation.
+This creates `SimZoi Bridge.exe` beside the source files. Keep the Python files next to the executable.
 
-Facial animation is currently not supported.
+## Configure and run
+
+1. Open `SimZoi Bridge.exe`.
+2. Click **Setup** and select your Blender executable and Velvet Animator Kit folder.
+3. For raw CLIPs, select a compatible Sims 4 rig .blend if the bundled reference is unavailable.
+4. Browse to an input, select a CLIP and target rig, then choose an FBX output path.
+5. Click **Convert**, or **Convert all CLIPs** for a package.
+
+The exported FBX can be imported into Velvet Pack Maker separately.
+
+## Project layout
+
+- `Janela.cs` — Windows interface and Blender process launcher.
+- `ClipNames.cs` — package resource table and NameMap reader.
+- `dbpf.py` — package resource extraction.
+- `retarget.py` — Blender import, conversion and export entry point.
+- `solver.py` — FK control retargeting and verification.
+- `build.ps1` — Windows interface build script.
+
+## Limitations
+
+The included workflow uses a shared Sims 4 humanoid reference. Original male source clips require further validation. Contact and floor placement may need manual adjustments. Facial animation is not retargeted.
+
+## Credits
+
+VelvetZoi for the Velvet Animator Kit, Blender Foundation for Blender, and the Sims 4 modding community for animation tools. The Sims 4 and related assets belong to Electronic Arts / Maxis. Development assistance from Anthropic Claude and OpenAI ChatGPT.
+
+## License
+
+No license has been selected for this source code yet. Third-party software and assets retain their own terms.
